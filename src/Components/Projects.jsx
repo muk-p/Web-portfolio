@@ -14,23 +14,24 @@ const projects = [
     impact: "Brings the main steps of shopping together in one place.",
     website: "https://www.pixelplays.co.ke/",
     github: "https://github.com/muk-p/Pixel-Plays",
-    },
+  },
   {
     title: "Pixel-Plays Task Manager",
     summary:
-      "A dashboard for creating tasks, keeping work organized, and tracking what needs to get done.",
-    methods: ["Create tasks", "Organize work", "Track progress"],
-    impact: "Makes it easier to see and manage work in one place.",
+      "A manager dashboard for creating tasks, organizing work, and tracking progress.",
+    methods: ["Task workflows", "Manager dashboard", "Read-only demo"],
+    impact:
+      "Shows the backend-connected workflows behind a practical task management tool.",
     github: "https://github.com/muk-p/Pixel-Plays/tree/main/src/Components/Manager",
     demo: true,
   },
   {
-    title: "My Portfolio",
+    title: "School Registration App (MI-Tech)",
     summary:
-      "A simple, mobile-friendly site to share my projects and make it easy to get in touch.",
-    methods: ["Project showcase", "Mobile-friendly", "Contact links"],
-    impact: "Puts my work and contact details in one easy-to-browse place.",
-    github: "https://github.com/muk-p/Web-portfolio",
+      "An offline school registration application built for MI-Tech.",
+    methods: ["School registration", "Student records"],
+    impact: "Supports a clear, organized school registration workflow.",
+    github: "https://github.com/muk-p/MI-tech",
   },
 ];
 
@@ -134,7 +135,7 @@ const Projects = () => {
           <div>
             <h2 className="text-2xl md:text-3xl font-semibold">Projects</h2>
             <p className="mt-2 text-slate-600 max-w-2xl">
-              Start with Pixel-Plays, then see a few other things I’ve built.
+              A selection of full-stack applications I’ve built.
             </p>
           </div>
           <a
@@ -186,17 +187,19 @@ const Projects = () => {
                   >
                     {demoLoading
                       ? "Opening demo..."
-                      : "Explore Manager Dashboard (Demo)"}
+                      : "Open read-only manager demo"}
                   </button>
                 )}
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-sm text-slate-700 underline underline-offset-4"
-                >
-                  See the code
-                </a>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center text-sm text-slate-700 underline underline-offset-4"
+                  >
+                    See the code
+                  </a>
+                )}
               </div>
               {project.demo && (
                 <div aria-live="polite">

@@ -5,7 +5,7 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-test("starts a demo login from the task manager card and hands the session to the dashboard", async () => {
+test("starts the read-only manager demo from its separate project card", async () => {
   const dashboardWindow = { postMessage: jest.fn(), close: jest.fn() };
   const openSpy = jest.spyOn(window, "open").mockReturnValue(dashboardWindow);
   const fetchSpy = jest.spyOn(global, "fetch").mockResolvedValue({
@@ -19,7 +19,7 @@ test("starts a demo login from the task manager card and hands the session to th
   render(<Projects />);
 
   const demoButton = screen.getByRole("button", {
-    name: "Explore Manager Dashboard (Demo)",
+    name: "Open read-only manager demo",
   });
   const managerCard = demoButton.closest(".project-card");
   const storeCard = screen
@@ -33,9 +33,13 @@ test("starts a demo login from the task manager card and hands the session to th
   ).toBeInTheDocument();
   expect(
     within(storeCard).queryByRole("button", {
-      name: "Explore Manager Dashboard (Demo)",
+      name: "Open read-only manager demo",
     })
   ).not.toBeInTheDocument();
+  expect(
+    within(storeCard).getByRole("link", { name: "Visit website" })
+  ).toHaveAttribute("href", "https://www.pixelplays.co.ke/");
+  expect(screen.getAllByRole("heading", { name: /pixel-plays/i })).toHaveLength(2);
 
   fireEvent.click(demoButton);
 
@@ -75,4 +79,15 @@ test("starts a demo login from the task manager card and hands the session to th
   expect(await screen.findByRole("status")).toHaveTextContent(
     "Read-only demo opened in a new tab."
   );
+});
+
+test("shows the MI-Tech school registration project without adding the portfolio as a project", () => {
+  render(<Projects />);
+
+  expect(
+    screen.getByRole("heading", { name: "School Registration App (MI-Tech)" })
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("heading", { name: "My Portfolio" })
+  ).not.toBeInTheDocument();
 });

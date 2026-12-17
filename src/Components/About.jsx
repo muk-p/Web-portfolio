@@ -4,8 +4,9 @@ const About = () => {
       <div className="max-w-6xl mx-auto px-6">
         <h2 className="text-2xl md:text-3xl font-semibold">A little about me</h2>
         <p className="mt-4 text-slate-600 max-w-3xl leading-relaxed">
-          I’m John, a web developer who likes making helpful, easy-to-use websites and apps.
-          I enjoy taking an idea and turning it into something people can use.
+          I’m John Mukara, a full-stack web developer and third-year Actuarial Science
+          student at the University of Nairobi. I enjoy turning ideas into practical,
+          easy-to-use web applications.
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           <div className="card-hover rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm">
@@ -29,7 +30,8 @@ const About = () => {
               Tools I use
             </p>
             <p className="mt-2 text-slate-700">
-              JavaScript, React, Node.js, Git.
+              Next.js, React, Node.js, Express, MySQL/SQL, REST APIs, M-Pesa webhooks,
+              Git/GitHub.
             </p>
           </div>
         </div>

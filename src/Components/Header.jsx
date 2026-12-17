@@ -13,7 +13,7 @@ const Header = () => {
         <div className="max-w-6xl mx-auto px-6 py-6">
           <div className="flex items-center justify-between">
             <div className="text-sm font-semibold tracking-widest text-sky-700 uppercase">
-              Portfolio
+              John Mukara
             </div>
             <details className="relative">
               <summary className="cursor-pointer list-none rounded-full border-2 border-sky-300 bg-white px-5 py-2 text-sm font-semibold text-slate-700 shadow-md hover:shadow-lg hover:border-sky-400 hover:bg-sky-50 transition-all duration-300">
@@ -74,14 +74,17 @@ const Header = () => {
           <div className="text-center space-y-3 md:text-left">
             <div className="header-title-container">
               <h1 className="text-5xl md:text-6xl font-bold tracking-tight bg-gradient-to-r from-slate-900 via-sky-800 to-slate-900 bg-clip-text text-transparent">
-                Pixel-Plays
+                John Mukara
               </h1>
             </div>
             <p className="mt-4 text-xl font-semibold text-sky-700 animate-pulse-slow">
-              An online store and task manager.
+              Full-Stack Web Developer
             </p>
             <p className="mt-3 text-slate-600 max-w-xl leading-relaxed">
-              I’m John Mukara. I build useful things for the web. Take a closer look, then explore more of my work.
+              Third-year Actuarial Science student at the University of Nairobi, building useful web apps with Next.js, React, Node.js, and Express.
+            </p>
+            <p className="text-sm font-medium text-slate-600">
+              Next.js · React · Node.js · Express · MySQL · REST APIs
             </p>
             <div className="mt-3 flex flex-wrap justify-center gap-3 md:justify-start">
               <a
@@ -90,7 +93,7 @@ const Header = () => {
                 rel="noopener noreferrer"
                 className="inline-block rounded-full bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-800"
               >
-                Visit Pixel-Plays
+                Visit Pixel-Plays store
               </a>
               <a
                 href="#projects"
